@@ -13,9 +13,9 @@ jobs:
           channel: stable
       - name: Unzip project
         run: |
+          cp main.dart /tmp/main.dart
           unzip -o bug_control.zip
           cp -r bug_control/* .
-          cp lib/main.dart /tmp/main.dart
           flutter create --platforms=android --project-name bug_control .
           cp /tmp/main.dart lib/main.dart
       - name: Build APK
